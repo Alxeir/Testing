@@ -1,0 +1,452 @@
+/* =========================================================
+   1. PÁGINA FURSUITERS (FURSUITERS.HTML)
+   ========================================================= */
+.fursuiters-wrapper {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.fursuiters-main {
+    flex: 1;
+    padding: 48px 20px 80px 20px;
+    background: linear-gradient(
+        180deg,
+        rgba(249, 179, 204, 0.84) 0%,
+        rgba(244, 198, 224, 0.84) 28%,
+        rgba(206, 213, 235, 0.86) 58%,
+        rgba(128, 151, 184, 0.90) 85%,
+        rgba(75, 102, 140, 0.92) 100%
+    );
+}
+
+.fursuiters-hero {
+    max-width: 820px;
+    margin: 0 auto 42px auto;
+    text-align: center;
+}
+
+.emoji-spiral-stage {
+    position: relative;
+    width: min(440px, 92vw);
+    height: 195px;
+    margin: 0 auto 22px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fursuiters-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    color: #161925;
+    z-index: 2;
+}
+
+.spiral-emoji {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 1.45rem;
+    line-height: 1;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.fursuiters-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+    line-height: 1.4;
+    color: #1f2433;
+}
+
+.fursuiters-list {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.fursuiter-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    overflow: hidden;
+}
+
+.fursuiter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.13);
+    border-color: #fbcfe8;
+}
+
+.fursuiter-card::after {
+    content: "🐾";
+    position: absolute;
+    right: 18px;
+    bottom: 10px;
+    font-size: 3.2rem;
+    opacity: 0.06;
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+.fursuiter-photo-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    background: #1e293b;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+    cursor: pointer;
+}
+
+.fursuiter-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fursuiter-photo-box .carousel-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+}
+
+.fursuiter-photo-box .carousel-slide.active {
+    opacity: 1;
+}
+
+.fursuiter-card:hover .fursuiter-photo-box .carousel-slide.active {
+    transform: scale(1.03);
+}
+
+.photo-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 7px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.photo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.photo-dot.active {
+    width: 20px;
+    border-radius: 999px;
+    background: #ffffff;
+}
+
+.fursuiter-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 1;
+    min-width: 0;
+}
+
+.fursuiter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed rgba(148, 163, 184, 0.35);
+}
+
+.fursuiter-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+    color: #0f172a;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.species-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    border: 1.5px solid #f9a8d4;
+    color: #9d174d;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(236, 72, 153, 0.12);
+}
+
+.species-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.fursuiter-species {
+    font-size: 1.75rem;
+    filter: brightness(0);
+}
+
+.fursuiter-silhouette {
+    height: 1.35em;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0);
+}
+
+.fursuiter-bio-box {
+    background: rgba(248, 250, 252, 0.85);
+    border-left: 4px solid #f472b6;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.fursuiter-bio {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #334155;
+    font-weight: 500;
+    margin: 0;
+}
+
+.fursuiter-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.fursuiter-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 28px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 6px 14px rgba(219, 39, 119, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.fursuiter-profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(219, 39, 119, 0.35);
+    filter: brightness(1.05);
+}
+
+/* Estado oscurecido y bloqueado cuando no hay link o tiene .is-disabled */
+.fursuiter-profile-btn.is-disabled,
+.fursuiter-profile-btn[href=""],
+.fursuiter-profile-btn[href="#"] {
+    background: #334155;
+    color: rgba(255, 255, 255, 0.55);
+    box-shadow: none;
+    filter: brightness(0.82);
+    cursor: not-allowed;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Toolbar de filtros y paginación en Fursuiters */
+.fursuiters-toolbar {
+    max-width: 960px;
+    margin: 0 auto 24px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.species-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.species-filter-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #f9a8d4;
+    color: #831843;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+
+.species-filter-btn:hover {
+    transform: translateY(-2px);
+    background: #fdf2f8;
+}
+
+.species-filter-btn.active {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    border-color: #db2777;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(219, 39, 119, 0.28);
+}
+
+.fursuiters-counter {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Barra de paginación indexada */
+.pagination-bar {
+    max-width: 960px;
+    margin: 34px auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    transition: all 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #ffffff;
+}
+
+.page-btn.active {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    border-color: #db2777;
+    color: #ffffff;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   2. RESPONSIVE FURSUITERS
+   ========================================================= */
+@media (max-width: 640px) {
+    .fursuiters-main {
+        padding: 34px 14px 64px 14px;
+    }
+
+    .fursuiters-toolbar {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .species-filters {
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .species-filter-btn {
+        padding: 7px 14px;
+        font-size: 0.85rem;
+    }
+
+    .fursuiters-counter {
+        width: 100%;
+        text-align: center;
+    }
+
+    .fursuiter-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .fursuiter-photo-box {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .fursuiter-header:has(.species-badges) {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .fursuiter-header:has(.species-badges) .fursuiter-name {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+        align-self: center;
+        text-align: center;
+    }
+
+    .fursuiter-header:has(.species-badges) .species-badges {
+        justify-content: center;
+        width: 100%;
+    }
+}

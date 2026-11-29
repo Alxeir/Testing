@@ -1,0 +1,775 @@
+/* =========================================================
+1. CORTINA INICIAL (INDEX.HTML)
+   ========================================================= */
+.home-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: transparent;
+    transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.home-curtain.curtain-up {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.site-header {
+    position: relative;
+    z-index: 2;
+    padding: 25px 40px 10px 40px;
+}
+
+.site-header .lang-btn {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    z-index: 20;
+}
+
+.brand-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.header-logo {
+    width: auto;
+    height: 105px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -1px;
+    position: relative;
+    display: inline-block;
+}
+
+.title-star {
+    position: absolute;
+    top: -14px;
+    right: -22px;
+    transform: rotate(15deg);
+}
+
+.main-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px 55px 20px;
+    text-align: center;
+}
+
+.hero-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+    color: #0d0d0d;
+    margin-bottom: 24px;
+    max-width: 680px;
+}
+
+.hero-card {
+    background-color: var(--card-blue);
+    width: 100%;
+    max-width: 780px;
+    padding: 36px 24px 40px 24px;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.media-wrapper {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 1 / 1;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================================
+2. PÁGINA ¿QUIÉNES SOMOS? (QUIENES-SOMOS.HTML e INDEX.HTML)
+   ========================================================= */
+.about-page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    height: 100vh;
+    overflow: hidden;
+    transition: opacity 0.45s ease;
+}
+
+.about-page.is-active,
+.about-page.is-standalone {
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+}
+
+.about-band {
+    padding: 56px 24px;
+    position: relative;
+    overflow-x: clip;
+}
+
+.band-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.band-hero {
+    background: linear-gradient(180deg, rgba(251, 184, 36, 0.72) 0%, rgba(249, 178, 24, 0.65) 100%);
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.hero-text-col {
+    min-width: 0;
+}
+
+.mini-badge {
+    display: inline-block;
+    background-color: #fff3c4;
+    color: #8c5200;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.about-main-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.12;
+    color: #161925;
+    margin-bottom: 14px;
+}
+
+.about-lead {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    color: #1f2433;
+}
+
+.about-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #2c3244;
+    margin-bottom: 22px;
+}
+
+.ig-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #0b5ed7;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(11, 94, 215, 0.32);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ig-cta-btn:hover {
+    background-color: #094db3;
+    transform: translateY(-2px);
+}
+
+/* Huellas centrales animadas */
+.center-paws-decor {
+    position: relative;
+    width: 96px;
+    height: 280px;
+    margin: 0 auto;
+    opacity: 1 !important;
+    filter: none !important;
+    pointer-events: none;
+    user-select: none;
+}
+
+.center-paws-decor .single-paw {
+    position: absolute;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: initial;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+    opacity: 0;
+    animation: singlePawWalk 3.6s infinite ease-in-out;
+}
+
+.center-paws-decor .step-1 { bottom: 6px;   left: 6px;  --rot: -14deg; animation-delay: 0.00s; }
+.center-paws-decor .step-2 { bottom: 52px;  left: 50px; --rot: 14deg;  animation-delay: 0.32s; }
+.center-paws-decor .step-3 { bottom: 98px;  left: 4px;  --rot: -12deg; animation-delay: 0.64s; }
+.center-paws-decor .step-4 { bottom: 144px; left: 52px; --rot: 12deg;  animation-delay: 0.96s; }
+.center-paws-decor .step-5 { bottom: 190px; left: 6px;  --rot: -10deg; animation-delay: 1.28s; }
+.center-paws-decor .step-6 { bottom: 236px; left: 50px; --rot: 10deg;  animation-delay: 1.60s; }
+
+@keyframes singlePawWalk {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--rot)) scale(0.6);
+    }
+    6% {
+        opacity: 1;
+        transform: rotate(var(--rot)) scale(1.12);
+    }
+    12%, 52% {
+        opacity: 1;
+        transform: rotate(var(--rot)) scale(1);
+    }
+    70%, 100% {
+        opacity: 0;
+        transform: rotate(var(--rot)) scale(0.88);
+    }
+}
+
+/* Mazo de fotos tipo Polaroid */
+.polaroid-showcase {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    height: 356px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stack {
+    position: relative;
+    width: 260px;
+    height: 330px;
+    touch-action: none;
+}
+
+.polaroid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 330px;
+    padding: 12px 12px 45px;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    background: #f1f5f9;
+}
+
+.polaroid.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.polaroid p {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-family: 'Fredoka', cursive, sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #334155;
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 7px 18px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.2s ease;
+}
+
+/* Bandas informativas de ¿Quiénes somos? */
+.band-pink {
+    background: linear-gradient(180deg, rgba(253, 232, 238, 0.86) 0%, rgba(249, 198, 212, 0.86) 100%);
+}
+
+.split-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.art-frame,
+.info-col {
+    min-width: 0;
+}
+
+.art-frame img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+.title-with-meme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.section-heading {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    line-height: 1.15;
+    color: #161925;
+}
+
+.meme-thumb {
+    width: 112px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.silhouette-icon {
+    height: 2em;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0);
+}
+
+.body-paragraph {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #2b3040;
+    margin-bottom: 14px;
+}
+
+.band-blue {
+    background: linear-gradient(180deg, rgba(235, 244, 255, 0.88) 0%, rgba(196, 222, 255, 0.88) 100%);
+}
+
+.centered-heading {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+    color: #161925;
+    margin-bottom: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.inline-sticker {
+    height: 56px;
+    border-radius: 8px;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.objective-card {
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    min-width: 0;
+}
+
+.obj-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.obj-num {
+    display: block;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: #1d4ed8;
+}
+
+.obj-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #111827;
+}
+
+.obj-thumb {
+    width: 120px;
+    height: 86px;
+    object-fit: contain;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.obj-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #334155;
+}
+
+/* Staff */
+.band-lavender {
+    background: linear-gradient(180deg, rgba(246, 241, 255, 0.88) 0%, rgba(226, 214, 252, 0.88) 100%);
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+a.staff-card,
+.staff-card {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 16px rgba(30, 27, 75, 0.07);
+    min-width: 0;
+}
+
+a.staff-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.staff-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #e2e8f0;
+}
+
+.staff-name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #0f172a;
+    margin-bottom: 3px;
+}
+
+.staff-role {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Aliados */
+.band-allies {
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.88) 0%, rgba(186, 214, 247, 0.88) 100%);
+    padding-bottom: 70px;
+}
+
+.allies-grid {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.ally-card {
+    background: #fffbeb;
+    border: 2px solid #fef3c7;
+    border-radius: 20px;
+    padding: 24px 28px 28px 28px;
+    width: 280px;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.ally-card:hover {
+    transform: translateY(-4px);
+}
+
+.ally-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+}
+
+.ally-logo-box {
+    width: 175px;
+    height: 175px;
+    margin: 0 auto;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.ally-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================================
+3. RESPONSIVE HOME / ¿QUIÉNES SOMOS?
+   ========================================================= */
+@media (min-width: 901px) {
+    .staff-card:nth-child(13) {
+        grid-column: 1 / 2;
+        transform: translateX(52%);
+    }
+
+    .staff-card:nth-child(14) {
+        grid-column: 2 / 3;
+        transform: translateX(52%);
+    }
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 16px 0 16px;
+        gap: 4px;
+    }
+
+    .site-header .lang-btn {
+        position: static;
+        order: -1;
+        align-self: flex-end;
+        margin: 0;
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    .site-header .brand-container {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .header-logo {
+        width: auto;
+        height: 135px;
+        max-width: 88vw;
+        margin: 0 auto;
+    }
+
+    .hero-split,
+    .split-two-col {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .center-paws-decor {
+        display: none;
+    }
+
+    .hero-text-col {
+        text-align: center;
+    }
+
+    .objectives-grid,
+    .staff-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+    .objectives-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / 2;
+        transform: translateX(calc(50% + 10px));
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 16px 0 16px;
+        gap: 4px;
+    }
+
+    .site-header .lang-btn {
+        position: static;
+        order: -1;
+        align-self: flex-end;
+        margin: 0;
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    .site-header .brand-container {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .header-logo {
+        width: auto;
+        height: 135px;
+        max-width: 88vw;
+        margin: 0 auto;
+    }
+
+    .about-band {
+        padding: 40px 16px;
+    }
+
+    .polaroid-showcase {
+        width: 260px;
+        height: 315px;
+    }
+
+    .stack,
+    .polaroid {
+        width: 224px;
+        height: 286px;
+    }
+
+    .polaroid {
+        padding: 10px 10px 40px;
+    }
+
+    .carousel-caption {
+        bottom: 14px;
+        font-size: 0.8rem;
+        padding: 6px 14px;
+    }
+
+    .objectives-grid,
+    .staff-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split-two-col,
+    .split-two-col p {
+        text-align: center;
+    }
+
+    .title-with-meme {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .title-with-meme img {
+        margin: 0 auto;
+    }
+
+    .centered-heading:has(.inline-sticker) {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 1.15rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .centered-heading:not(:has(.inline-sticker)) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .centered-heading .silhouette-icon,
+    .centered-heading .inline-sticker {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        flex-shrink: 0;
+        margin: 0;
+    }
+}

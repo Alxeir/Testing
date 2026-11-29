@@ -1,0 +1,272 @@
+/* =========================================================
+   1. CONTENEDOR BASE DEL PORTAL ADMIN
+   ========================================================= */
+.events-wrapper {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.events-main {
+    position: relative;
+    flex: 1;
+    padding: 46px 20px 76px 20px;
+    background: linear-gradient(
+        180deg,
+        rgba(173, 216, 250, 0.72) 0%,
+        rgba(224, 232, 248, 0.72) 26%,
+        rgba(248, 224, 232, 0.74) 52%,
+        rgba(195, 214, 240, 0.76) 78%,
+        rgba(75, 102, 140, 0.82) 100%
+    );
+}
+
+/* =========================================================
+   2. PANEL DE ADMINISTRACIÓN
+   ========================================================= */
+.admin-tag {
+    background: #111827;
+    color: #ffd426;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.admin-gate-card {
+    max-width: 520px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+}
+
+.gate-icon {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.admin-gate-card h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.85rem;
+    margin-bottom: 10px;
+}
+
+.admin-gate-card p {
+    color: #475569;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.admin-login-trigger {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+}
+
+.admin-hint {
+    margin-top: 18px !important;
+    font-size: 0.8rem !important;
+    color: #64748b !important;
+}
+
+.admin-dashboard {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.admin-welcome-bar {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 20px 26px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.admin-user-pill {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.admin-toast {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.admin-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-panel-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.admin-panel-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.panel-desc {
+    font-size: 0.84rem;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    background: #f8fafc;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.image-upload-box {
+    background: #f1f5f9;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.image-upload-box input[type="file"] {
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+}
+
+.image-preview-wrapper {
+    width: 100%;
+    max-height: 190px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1e293b;
+}
+
+.image-preview-wrapper img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-submit-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.btn-blue-solid {
+    background-color: #1d4ed8;
+}
+
+.btn-green-solid {
+    background-color: #15803d;
+}
+
+.admin-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.admin-event-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-delete-ev {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================================================
+   3. RESPONSIVE ADMIN
+   ========================================================= */
+@media (max-width: 900px) {
+    .admin-two-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .events-main {
+        padding: 34px 14px 64px 14px;
+    }
+
+    .form-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

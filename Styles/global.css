@@ -1,0 +1,574 @@
+/* =========================================================
+   1. VARIABLES Y RESET BASE
+   ========================================================= */
+:root {
+    --bg-amber: #f9b218;
+    --paw-color: #a85d00;
+    --card-blue: #063970;
+    --footer-navy: #031936;
+    --brand-red: #d90416;
+    --brand-blue: #003580;
+    --btn-red: #cf0a0a;
+    --btn-red-hover: #a80707;
+    --text-dark: #141824;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--bg-amber);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   2. IDs GLOBALES Y FONDO ANIMADO
+   ========================================================= */
+#paw-background {
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.paw-item {
+    position: absolute;
+    color: var(--paw-color);
+    opacity: 0.7;
+    will-change: transform;
+}
+
+/* =========================================================
+   3. UTILIDADES DE TEXTO Y ESTADOS GLOBALES
+   ========================================================= */
+.text-red {
+    color: var(--brand-red);
+}
+
+.text-blue {
+    color: var(--brand-blue);
+}
+
+.text-black {
+    color: #0a0a0a;
+}
+
+.font-serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.font-bold-rounded {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+}
+
+.font-racing {
+    font-family: 'Racing Sans One', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.font-medieval {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.font-fraktur {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.error-text {
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.loading-box {
+    text-align: center;
+    padding: 24px;
+    color: #475569;
+    font-weight: 600;
+    grid-column: 1 / -1;
+}
+
+.cta-button {
+    background-color: var(--btn-red);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+    padding: 15px 64px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    max-width: 100%;
+}
+
+.cta-button:hover {
+    background-color: var(--btn-red-hover);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* =========================================================
+4. NAVBAR COMPARTIDA (HEADER RESPONSIVO)
+   ========================================================= */
+.about-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    padding: 12px 24px;
+    width: 100%;
+}
+
+.nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.nav-brand {
+    flex-shrink: 0;
+}
+
+.nav-logo {
+    width: auto;
+    height: 54px;
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.nav-brand-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.65rem;
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-block;
+    padding-right: 14px;
+}
+
+.nav-star {
+    position: absolute;
+    top: -6px;
+    right: 0;
+}
+
+.nav-pills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.pill-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+}
+
+.pill-btn:hover {
+    transform: translateY(-2px);
+}
+
+.pill-yellow {
+    background-color: #ffd426;
+    color: #111111;
+    border-color: #111111;
+}
+
+.pill-sky {
+    background-color: #4cc9f0;
+    color: #ffffff;
+}
+
+.pill-pink {
+    background-color: #e63973;
+    color: #ffffff;
+}
+
+.pill-blue {
+    background-color: #3a86ff;
+    color: #ffffff;
+}
+
+.pill-crimson {
+    background-color: #e62e4d;
+    color: #ffffff;
+}
+
+.lang-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #0f172a;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-btn:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+.lang-btn .flag-icon {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+    flex-shrink: 0;
+    display: block;
+}
+
+/* =========================================================
+   5. MODALES BASE COMPARTIDOS (EVENTOS Y ADMIN)
+   ========================================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 26px 24px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    background: #f1f5f9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.modal-image-box {
+    width: 100%;
+    max-height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-image-box img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.45rem;
+    margin: 10px 0 6px 0;
+}
+
+.modal-meta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 14px;
+}
+
+.modal-desc {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #1e293b;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+/* =========================================================
+   6. FOOTER COMPARTIDO
+   ========================================================= */
+.site-footer {
+    position: relative;
+    z-index: 2;
+    background-color: var(--footer-navy);
+    color: #ffffff;
+    padding: 22px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.copyright-year {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    margin-bottom: 4px;
+}
+
+.copyright-rights {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #e6e6e6;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.social-link {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+}
+
+.social-link svg {
+    width: 40px;
+    height: 40px;
+}
+
+.vrchat-badge {
+    border: 3px solid #ffffff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    position: relative;
+}
+
+.vrchat-badge::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    right: 12px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-top: 8px solid #ffffff;
+}
+
+/* =========================================================
+   7. RESPONSIVE GLOBAL (NAVBAR / BOTONES / FOOTER)
+   ========================================================= */
+@media (max-width: 1024px) {
+    .about-navbar {
+        padding: 12px 18px;
+    }
+
+    .nav-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav-brand {
+        grid-column: 1 / 2;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .lang-btn {
+        grid-column: 2 / 3;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .nav-pills {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .pill-btn {
+        width: 100%;
+        padding: 9px 10px;
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .cta-button {
+        padding: 14px 36px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .about-navbar {
+        padding: 10px 14px 12px 14px;
+    }
+
+    .nav-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px 8px;
+    }
+
+    .nav-brand {
+        grid-column: 1 / 2;
+        grid-row: 1;
+        justify-self: start;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .nav-logo {
+        width: auto;
+        height: 42px;
+        max-width: 210px;
+        flex-shrink: 0;
+    }
+
+    .nav-brand-title {
+        font-size: 1.25rem;
+    }
+
+    .lang-btn {
+        grid-column: 2 / 3;
+        grid-row: 1;
+        justify-self: end;
+        padding: 6px 9px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .nav-pills {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .pill-btn {
+        font-size: 0.85rem;
+        padding: 9px 8px;
+        border-radius: 9px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 16px;
+    }
+
+    .footer-left {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-logo {
+        width: 84px;
+        height: 84px;
+    }
+
+    .copyright-year {
+        font-size: 1.4rem;
+    }
+
+    .copyright-rights {
+        font-size: 0.95rem;
+    }
+}
